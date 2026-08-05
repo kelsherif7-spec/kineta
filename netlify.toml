@@ -1,70 +1,9 @@
-# Netlify configuration
-#
-# The Next.js runtime plugin turns the App Router build into Netlify Functions
-# and edge handlers. Payload's admin panel and REST API are ordinary Next routes,
-# so they are covered by it — no separate service.
-#
-# Two things MUST be set in the Netlify UI before the first deploy, or the site
-# will build and then fail at runtime:
-#   1. DATABASE_URI pointing at Postgres  (SQLite is a file; it cannot persist here)
-#   2. S3_BUCKET + credentials            (public/media is rebuilt on every deploy)
-# See docs/DEPLOY-NETLIFY.md.
-
+# TEMPORARY — diagnostic build. Restore from netlify.toml.real when done.
 [build]
-  command = "npm run build:netlify"
-  publish = ".next"
+  command = "node scripts/netlify-diagnose.mjs"
+  publish = "diag"
 
 [build.environment]
-  # Payload and sharp both need a modern Node.
   NODE_VERSION = "22"
-  # Sharp ships platform-specific binaries; let npm fetch the Linux ones.
   NPM_FLAGS = "--include=optional"
   NEXT_TELEMETRY_DISABLED = "1"
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
-
-# --- Headers -----------------------------------------------------------------
-# These mirror next.config.mjs. Netlify serves some assets from its own CDN
-# without passing through Next's header handling, so they are declared here too.
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-
-# The admin panel must never be indexed or framed.
-[[headers]]
-  for = "/admin/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    X-Frame-Options = "DENY"
-
-# Immutable build output.
-[[headers]]
-  for = "/_next/static/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-# --- Deploy previews ---------------------------------------------------------
-# Previews share the production database unless you give them their own, so keep
-# them out of the index. The site-wide switch in the CMS (SEO defaults →
-# "Allow search engines to index this site") is the other half of this.
-
-[context.deploy-preview]
-  [context.deploy-preview.environment]
-    NEXT_PUBLIC_IS_PREVIEW = "true"
-
-[[context.deploy-preview.headers]]
-  for = "/*"
-  [context.deploy-preview.headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[context.branch-deploy.headers]]
-  for = "/*"
-  [context.branch-deploy.headers.values]
-    X-Robots-Tag = "noindex, nofollow"
