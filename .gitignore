@@ -31,3 +31,6 @@ next-env.d.ts
 # Local-only Neon credentials — never commit
 .neon.env
 .admin-password.txt
+
+# Local Netlify folder
+.netlify
