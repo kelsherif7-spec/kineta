@@ -19,8 +19,9 @@ backups/
 # Uploaded media (regenerate with `npm run seed`, or restore from object storage)
 public/media/
 
-# Payload generated artefacts (checked in on purpose is also valid — see docs)
-src/app/(payload)/admin/importMap.js
+# NOTE: src/app/(payload)/admin/importMap.js is deliberately COMMITTED.
+# The admin layout imports it directly, so a CI checkout without it fails to
+# build. It is also regenerated during the Netlify build to stay in sync.
 
 npm-debug.log*
 .DS_Store

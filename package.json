@@ -19,7 +19,7 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx ./src/seed/run.ts",
     "backup": "node ./scripts/backup.mjs",
-    "build:netlify": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && next build",
+    "build:netlify": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap && cross-env NODE_OPTIONS=--no-deprecation payload migrate && next build",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "prune:media": "cross-env NODE_OPTIONS=--no-deprecation tsx ./src/seed/prune-orphan-media.ts",
