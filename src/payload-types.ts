@@ -264,7 +264,7 @@ export interface Product {
   video?: (number | null) | Media;
   videoPoster?: (number | null) | Media;
   /**
-   * 6800 = £68.00. Recalculated from the cheapest variant on save.
+   * 6800 = $68.00. Recalculated from the cheapest variant on save.
    */
   price: number;
   /**
@@ -13218,9 +13218,9 @@ export interface SiteSetting {
       }[]
     | null;
   commerce?: {
-    currency?: ('GBP' | 'EUR' | 'USD' | 'CAD' | 'AUD') | null;
+    currency?: ('USD' | 'GBP' | 'EUR' | 'CAD' | 'AUD') | null;
     /**
-     * e.g. en-GB, en-US, de-DE
+     * e.g. en-US, en-GB, de-DE
      */
     locale?: string | null;
     /**
@@ -13232,7 +13232,7 @@ export interface SiteSetting {
      */
     pricesIncludeTax?: boolean | null;
     /**
-     * 7500 = £75.00. Used in the announcement bar and cart messages.
+     * 7500 = $75.00. Used in the announcement bar and cart messages.
      */
     freeShippingThreshold?: number | null;
     shippingMessage?: string | null;
