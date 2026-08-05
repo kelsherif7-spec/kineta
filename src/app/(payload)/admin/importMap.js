@@ -24,6 +24,7 @@ import { ContrastReport as ContrastReport_f307ad5e737da41d51163390747620fd } fro
 import { NavRowLabel as NavRowLabel_602181e9d445b98d48bce238807017cb } from '@/components/admin/RowLabels'
 import { ConsentLegalNotice as ConsentLegalNotice_30519883382d69f458bbef62e4f75aa3 } from '@/components/admin/Notices'
 import { DashboardWelcome as DashboardWelcome_b81acdec2f847f3a2418fa446f7762ad } from '@/components/admin/DashboardWelcome'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -54,5 +55,6 @@ export const importMap = {
   "@/components/admin/RowLabels#NavRowLabel": NavRowLabel_602181e9d445b98d48bce238807017cb,
   "@/components/admin/Notices#ConsentLegalNotice": ConsentLegalNotice_30519883382d69f458bbef62e4f75aa3,
   "@/components/admin/DashboardWelcome#DashboardWelcome": DashboardWelcome_b81acdec2f847f3a2418fa446f7762ad,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

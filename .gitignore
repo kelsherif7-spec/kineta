@@ -35,3 +35,6 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+# Stray artefact — this is an npm project, not Deno
+deno.lock
