@@ -1,0 +1,29 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# SQLite database + backups
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backups/
+
+# Uploaded media (regenerate with `npm run seed`, or restore from object storage)
+public/media/
+
+# Payload generated artefacts (checked in on purpose is also valid — see docs)
+src/app/(payload)/admin/importMap.js
+
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

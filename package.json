@@ -1,0 +1,54 @@
+{
+  "name": "kineta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KINETA — activewear brand storefront with a full Payload CMS back office.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
+    "typecheck": "tsc --noEmit",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx ./src/seed/run.ts",
+    "backup": "node ./scripts/backup.mjs",
+    "build:netlify": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && next build",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
+    "prune:media": "cross-env NODE_OPTIONS=--no-deprecation tsx ./src/seed/prune-orphan-media.ts",
+    "photos": "cross-env NODE_OPTIONS=--no-deprecation tsx ./src/seed/apply-photos.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "^3.87.0",
+    "@payloadcms/db-sqlite": "3.87.0",
+    "@payloadcms/next": "3.87.0",
+    "@payloadcms/richtext-lexical": "3.87.0",
+    "@payloadcms/storage-s3": "^3.87.0",
+    "@payloadcms/ui": "3.87.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.4.2",
+    "graphql": "^16.11.0",
+    "next": "^16.2.6",
+    "payload": "3.87.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.15.13",
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^24.6.2",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

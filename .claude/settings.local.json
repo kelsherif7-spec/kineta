@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(git --version)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const p=n=>{try{console.log\\(n, require\\('./node_modules/'+n+'/package.json'\\).version\\)}catch\\(e\\){console.log\\(n,'MISSING'\\)}};['payload','next','react','@payloadcms/db-sqlite','@payloadcms/richtext-lexical','sharp','tailwindcss'].forEach\\(p\\)\")",
+      "Bash(npm view *)",
+      "Bash(node -e \"const p=n=>{try{console.log\\(n, require\\('./node_modules/'+n+'/package.json'\\).version\\)}catch\\(e\\){console.log\\(n,'MISSING'\\)}};['payload','next','react','@payloadcms/db-sqlite','@payloadcms/next','sharp','tailwindcss','tsx'].forEach\\(p\\)\")"
+    ]
+  }
+}

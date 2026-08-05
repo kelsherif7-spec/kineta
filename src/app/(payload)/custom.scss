@@ -1,0 +1,35 @@
+/* Admin panel theming.
+ * Nudges Payload's chrome toward the KINETA palette so the CMS feels like part
+ * of the brand. Values are hard-coded here on purpose: the admin must render
+ * correctly even if Site Settings has never been saved.
+ */
+:root {
+  --theme-elevation-1000: #111318;
+  --color-success-500: #1f7a4d;
+  --color-error-500: #c0392b;
+}
+
+.payload__theme--light {
+  --theme-bg: #f6f4f0;
+  --theme-input-bg: #ffffff;
+}
+
+/* Callouts used by our custom admin notice components. */
+.kineta-notice {
+  border-left: 3px solid var(--color-warning-500, #b4731a);
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0 1rem;
+  background: var(--theme-elevation-50);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border-radius: 2px;
+}
+
+.kineta-notice--danger {
+  border-left-color: #c0392b;
+}
+
+.kineta-notice strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}

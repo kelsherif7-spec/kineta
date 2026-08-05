@@ -1,0 +1,374 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   KINETA design system
+   --------------------------------------------------------------------------
+   The colour and type values below are FALLBACKS only. At runtime the root
+   layout writes the real values — taken from Site Settings — as inline custom
+   properties on <html>, so an editor's palette change applies everywhere with
+   no rebuild. Never hard-code a hex value in a component.
+   ========================================================================== */
+
+@theme {
+  --color-ink: var(--colour-ink, #111318);
+  --color-chalk: var(--colour-chalk, #f6f4f0);
+  --color-signal: var(--colour-signal, #ff4a1c);
+  --color-moss: var(--colour-moss, #1f3d2b);
+  --color-grey: var(--colour-grey, #6e7280);
+
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+
+  --breakpoint-xs: 24rem;
+}
+
+:root {
+  /* Fallbacks so the page is never unstyled if Site Settings is unsaved. */
+  --colour-ink: #111318;
+  --colour-chalk: #f6f4f0;
+  --colour-signal: #ff4a1c;
+  --colour-moss: #1f3d2b;
+  --colour-grey: #6e7280;
+  --colour-on-signal: #ffffff;
+  --colour-on-ink: #f6f4f0;
+  --colour-on-moss: #f6f4f0;
+  --colour-line: rgb(17 19 24 / 0.12);
+  --colour-muted: rgb(17 19 24 / 0.62);
+  --radius-button: 0px;
+  --radius-card: 0px;
+  --case-button: uppercase;
+  --case-display: none;
+  --tracking-display: -0.03em;
+  --font-weight-display: 700;
+
+  --header-height: 64px;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html {
+  /* `scroll-padding-top` stops anchor links landing under the sticky header. */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--colour-chalk);
+  color: var(--colour-ink);
+  font-family: var(--font-family-body);
+  font-size: var(--text-base, 16px);
+  line-height: 1.55;
+  /* Prevents any single overflowing child taking the whole page with it. */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  text-transform: var(--case-display);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   Focus — visible, consistent, and never removed
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 3px solid var(--colour-signal);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* Dark sections need a light ring, since Signal on Ink is not a 3:1 boundary. */
+.on-dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--colour-ink);
+  color: var(--colour-on-ink);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Components
+   -------------------------------------------------------------------------- */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    text-transform: var(--case-button);
+    letter-spacing: 0.04em;
+    border-radius: var(--radius-button);
+    /* 44px minimum touch target — WCAG 2.2 target size (2.5.8). */
+    min-height: 44px;
+    padding-inline: 1.5rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.12s ease;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn[disabled],
+  .btn[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn--primary {
+    background: var(--colour-signal);
+    color: var(--colour-on-signal);
+  }
+
+  .btn--primary:hover:not([disabled]) {
+    background: color-mix(in oklab, var(--colour-signal) 86%, black);
+  }
+
+  .btn--secondary {
+    background: var(--colour-ink);
+    color: var(--colour-on-ink);
+  }
+
+  .btn--secondary:hover:not([disabled]) {
+    background: color-mix(in oklab, var(--colour-ink) 85%, white);
+  }
+
+  .btn--outline {
+    background: transparent;
+    color: currentColor;
+    border: 1.5px solid currentColor;
+  }
+
+  .btn--outline:hover:not([disabled]) {
+    background: currentColor;
+    color: var(--colour-chalk);
+  }
+
+  .btn--link {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border-bottom: 1.5px solid currentColor;
+    border-radius: 0;
+    padding-bottom: 2px;
+  }
+
+  .btn--sm {
+    min-height: 40px;
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+  }
+
+  .btn--lg {
+    min-height: 52px;
+    padding-inline: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .field-input {
+    width: 100%;
+    /* 16px minimum — anything smaller makes iOS Safari zoom on focus. */
+    font-size: 16px;
+    min-height: 48px;
+    padding: 0.75rem 0.875rem;
+    background: #fff;
+    border: 1.5px solid var(--colour-line);
+    border-radius: var(--radius-button);
+    color: var(--colour-ink);
+  }
+
+  .field-input::placeholder {
+    color: var(--colour-muted);
+  }
+
+  .field-input:focus-visible {
+    border-color: var(--colour-ink);
+  }
+
+  .field-input[aria-invalid='true'] {
+    border-color: var(--colour-error, #c0392b);
+  }
+
+  .field-error {
+    color: var(--colour-error, #c0392b);
+    font-size: 0.8125rem;
+    margin-top: 0.35rem;
+    font-weight: 500;
+  }
+
+  /* Horizontal scrollers used by carousels and mobile filter rows. */
+  .scroll-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-row > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  .prose-kineta {
+    max-width: 68ch;
+  }
+
+  .prose-kineta > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose-kineta h2 {
+    font-size: var(--text-2xl);
+    margin-top: 2em;
+  }
+
+  .prose-kineta h3 {
+    font-size: var(--text-xl);
+    margin-top: 1.6em;
+  }
+
+  .prose-kineta a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .prose-kineta ul,
+  .prose-kineta ol {
+    padding-left: 1.35em;
+  }
+
+  .prose-kineta ul {
+    list-style: disc;
+  }
+
+  .prose-kineta ol {
+    list-style: decimal;
+  }
+
+  .prose-kineta li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose-kineta blockquote {
+    border-left: 3px solid var(--colour-signal);
+    padding-left: 1.25rem;
+    font-size: var(--text-lg);
+    font-family: var(--font-family-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion — honour the OS-level preference
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen-reader-only, but focusable when it needs to be. */
+.sr-only:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
