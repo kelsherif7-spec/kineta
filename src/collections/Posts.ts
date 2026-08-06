@@ -4,6 +4,7 @@ import { slugField } from '@/fields/slug'
 import { seoFields } from '@/fields/seo'
 import { postContentField } from '@/fields/layout'
 import { logActivity, logDeletion } from '@/hooks/logActivity'
+import { revalidateAfterChange, revalidateAfterDelete, postPaths } from '@/hooks/revalidate'
 
 /** The Journal — editorial content that supports search and the community. */
 export const Posts: CollectionConfig = {
@@ -25,8 +26,8 @@ export const Posts: CollectionConfig = {
   },
   versions: { drafts: { autosave: { interval: 800 }, schedulePublish: true }, maxPerDoc: 20 },
   hooks: {
-    afterChange: [logActivity('journal')],
-    afterDelete: [logDeletion('journal')],
+    afterChange: [logActivity('journal'), revalidateAfterChange(postPaths)],
+    afterDelete: [logDeletion('journal'), revalidateAfterDelete(postPaths)],
   },
   fields: [
     slugField('title'),

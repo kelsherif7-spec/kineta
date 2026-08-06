@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, rolesAccess } from '@/access'
 import { linkField } from '@/fields/link'
+import { revalidateGlobal } from '@/hooks/revalidate'
 
 /**
  * Navigation.
@@ -21,6 +22,7 @@ export const Navigation: GlobalConfig = {
     read: anyone,
     update: rolesAccess('contentAdmin', 'storeAdmin', 'marketingManager'),
   },
+  hooks: { afterChange: [revalidateGlobal()] },
   fields: [
     {
       type: 'tabs',

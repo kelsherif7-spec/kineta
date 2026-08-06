@@ -9,6 +9,7 @@ import { slugField } from '@/fields/slug'
 import { seoFields } from '@/fields/seo'
 import { layoutField } from '@/fields/layout'
 import { logActivity, logDeletion } from '@/hooks/logActivity'
+import { revalidateAfterChange, revalidateAfterDelete, pagePaths } from '@/hooks/revalidate'
 
 /**
  * Pages — every non-product, non-post URL on the site.
@@ -75,8 +76,10 @@ export const Pages: CollectionConfig = {
         }
         return doc
       },
+      // Last, so the purge reflects any redirect the hook above just created.
+      revalidateAfterChange(pagePaths),
     ],
-    afterDelete: [logDeletion('pages')],
+    afterDelete: [logDeletion('pages'), revalidateAfterDelete(pagePaths)],
   },
   fields: [
     slugField('title'),

@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, rolesAccess, superAdminFieldOnly } from '@/access'
+import { revalidateGlobal } from '@/hooks/revalidate'
 
 /**
  * Site-wide settings.
@@ -24,6 +25,7 @@ export const SiteSettings: GlobalConfig = {
     read: anyone,
     update: rolesAccess('storeAdmin', 'contentAdmin', 'marketingManager'),
   },
+  hooks: { afterChange: [revalidateGlobal()] },
   fields: [
     {
       type: 'tabs',
