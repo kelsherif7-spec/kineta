@@ -32,13 +32,34 @@ type Props = {
   mobileFooterLinks: Array<{ link?: StoredLink }>
 }
 
-const Badge: React.FC<{ kind?: string | null }> = ({ kind }) => {
+/**
+ * Whether a badge would only repeat the label it sits next to.
+ *
+ * An item labelled "Sale" carrying the `sale` badge renders as "Sale SALE",
+ * and "New" with `new` as "New NEW". The badge exists to mark an item whose
+ * label does *not* already say so — "Leggings NEW" — so when it echoes the
+ * label there is nothing left for it to communicate.
+ */
+const badgeEchoesLabel = (kind?: string | null, label?: string | null): boolean =>
+  Boolean(kind) &&
+  kind !== 'none' &&
+  Boolean(label) &&
+  kind!.trim().toLowerCase() === label!.trim().toLowerCase()
+
+/**
+ * The signal colour for any item flagged new or on sale, whether that flag is
+ * shown as a badge or folded into the label. `--colour-signal` is set from the
+ * CMS, so this follows the brand rather than hard-coding a red.
+ */
+const badgeTint = (kind?: string | null): string =>
+  kind && kind !== 'none' ? 'text-[var(--colour-signal)]' : ''
+
+const Badge: React.FC<{ kind?: string | null; label?: string | null }> = ({ kind, label }) => {
   if (!kind || kind === 'none') return null
+  if (badgeEchoesLabel(kind, label)) return null
   return (
     <span
-      className={`ml-1.5 align-middle text-[9px] font-bold uppercase tracking-widest ${
-        kind === 'sale' ? 'text-[var(--colour-signal)]' : 'opacity-60'
-      }`}
+      className={`ml-1.5 align-middle text-[9px] font-bold uppercase tracking-widest ${badgeTint(kind)}`}
     >
       {kind}
     </span>
@@ -220,10 +241,10 @@ export const HeaderClient: React.FC<Props> = ({
                 <Link
                   key={index}
                   href={href}
-                  className="px-3 py-2 text-[13px] font-semibold uppercase tracking-wider"
+                  className={`px-3 py-2 text-[13px] font-semibold uppercase tracking-wider ${badgeTint(item.badge)}`}
                 >
                   {item.label}
-                  <Badge kind={item.badge} />
+                  <Badge kind={item.badge} label={item.label} />
                 </Link>
               )
             }
@@ -239,13 +260,13 @@ export const HeaderClient: React.FC<Props> = ({
                 <button
                   type="button"
                   data-menu-trigger
-                  className="px-3 py-2 text-[13px] font-semibold uppercase tracking-wider"
+                  className={`px-3 py-2 text-[13px] font-semibold uppercase tracking-wider ${badgeTint(item.badge)}`}
                   aria-expanded={isOpen}
                   aria-haspopup="true"
                   onClick={() => setOpenMenu(isOpen ? null : index)}
                 >
                   {item.label}
-                  <Badge kind={item.badge} />
+                  <Badge kind={item.badge} label={item.label} />
                 </button>
 
                 {isOpen ? (
@@ -265,9 +286,9 @@ export const HeaderClient: React.FC<Props> = ({
                               <li key={li}>
                                 <CmsLink
                                   link={row.link}
-                                  className="text-sm hover:underline underline-offset-4"
+                                  className={`text-sm hover:underline underline-offset-4 ${badgeTint(row.badge)}`}
                                 />
-                                <Badge kind={row.badge} />
+                                <Badge kind={row.badge} label={row.link?.label} />
                               </li>
                             ))}
                           </ul>
@@ -379,9 +400,12 @@ const MobileMenuItem: React.FC<{ item: MenuItem }> = ({ item }) => {
   if (!hasChildren) {
     return (
       <li>
-        <Link href={href} className="flex min-h-[48px] items-center py-2 font-display text-2xl">
+        <Link
+          href={href}
+          className={`flex min-h-[48px] items-center py-2 font-display text-2xl ${badgeTint(item.badge)}`}
+        >
           {item.label}
-          <Badge kind={item.badge} />
+          <Badge kind={item.badge} label={item.label} />
         </Link>
       </li>
     )
@@ -395,9 +419,9 @@ const MobileMenuItem: React.FC<{ item: MenuItem }> = ({ item }) => {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <span>
+        <span className={badgeTint(item.badge)}>
           {item.label}
-          <Badge kind={item.badge} />
+          <Badge kind={item.badge} label={item.label} />
         </span>
         <span aria-hidden="true" className="text-lg font-normal">
           {open ? '−' : '+'}
