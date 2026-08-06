@@ -38,3 +38,6 @@ next-env.d.ts
 
 # Stray artefact — this is an npm project, not Deno
 deno.lock
+
+# Local diagnostic output
+diag/
