@@ -4,6 +4,11 @@ import { slugField } from '@/fields/slug'
 import { seoFields } from '@/fields/seo'
 import { layoutField } from '@/fields/layout'
 import { logActivity, logDeletion } from '@/hooks/logActivity'
+import {
+  revalidateAfterChange,
+  revalidateAfterDelete,
+  collectionPaths,
+} from '@/hooks/revalidate'
 
 /**
  * Product collections — the shoppable category pages.
@@ -37,8 +42,8 @@ export const ProductCollections: CollectionConfig = {
   },
   versions: { drafts: { autosave: { interval: 800 } }, maxPerDoc: 20 },
   hooks: {
-    afterChange: [logActivity('collections')],
-    afterDelete: [logDeletion('collections')],
+    afterChange: [logActivity('collections'), revalidateAfterChange(collectionPaths)],
+    afterDelete: [logDeletion('collections'), revalidateAfterDelete(collectionPaths)],
   },
   fields: [
     slugField('title'),

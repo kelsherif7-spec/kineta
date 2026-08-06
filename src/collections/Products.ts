@@ -8,6 +8,7 @@ import {
 import { slugField } from '@/fields/slug'
 import { seoFields } from '@/fields/seo'
 import { logActivity, logDeletion } from '@/hooks/logActivity'
+import { revalidateAfterChange, revalidateAfterDelete, productPaths } from '@/hooks/revalidate'
 
 /**
  * Products.
@@ -48,8 +49,8 @@ export const Products: CollectionConfig = {
     maxPerDoc: 25,
   },
   hooks: {
-    afterChange: [logActivity('products')],
-    afterDelete: [logDeletion('products')],
+    afterChange: [logActivity('products'), revalidateAfterChange(productPaths)],
+    afterDelete: [logDeletion('products'), revalidateAfterDelete(productPaths)],
     beforeChange: [
       ({ data }) => {
         // Derive the headline price from the cheapest sellable variant so the

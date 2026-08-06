@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, rolesAccess } from '@/access'
 import { linkField } from '@/fields/link'
+import { revalidateGlobal } from '@/hooks/revalidate'
 
 /** The rotating strip above the header. */
 export const AnnouncementBar: GlobalConfig = {
@@ -11,6 +12,7 @@ export const AnnouncementBar: GlobalConfig = {
     description: 'The strip at the very top of every page.',
   },
   access: { read: anyone, update: rolesAccess('marketingManager', 'storeAdmin', 'contentAdmin') },
+  hooks: { afterChange: [revalidateGlobal()] },
   fields: [
     { name: 'enabled', type: 'checkbox', label: 'Show the announcement bar', defaultValue: true },
     {
@@ -100,6 +102,7 @@ export const CookieConsent: GlobalConfig = {
       'Controls which script categories load before a visitor chooses. Not a substitute for legal advice.',
   },
   access: { read: anyone, update: rolesAccess('marketingManager', 'storeAdmin') },
+  hooks: { afterChange: [revalidateGlobal()] },
   fields: [
     {
       name: 'legalNotice',
@@ -222,6 +225,7 @@ export const SeoDefaults: GlobalConfig = {
     description: 'The fallbacks used whenever a page has not set its own metadata.',
   },
   access: { read: anyone, update: rolesAccess('marketingManager', 'contentAdmin', 'storeAdmin') },
+  hooks: { afterChange: [revalidateGlobal()] },
   fields: [
     {
       name: 'titleTemplate',
