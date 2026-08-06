@@ -49,11 +49,18 @@ export const Users: CollectionConfig = {
     afterLogin: [
       async ({ req, user }) => {
         // Recorded for the activity log and for spotting dormant accounts.
+        //
+        // `req` MUST be passed through. Without it Payload opens a second
+        // transaction on a fresh connection, which then waits on the row the
+        // in-flight login transaction already holds — a self-deadlock that
+        // hangs until the function times out. Postgres only; SQLite's locking
+        // let this through, so it appeared exclusively in production.
         await req.payload.update({
           collection: 'users',
           id: user.id,
           data: { lastLogin: new Date().toISOString() },
           overrideAccess: true,
+          req,
           context: { skipActivityLog: true },
         })
       },
