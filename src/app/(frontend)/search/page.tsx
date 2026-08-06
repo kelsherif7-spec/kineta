@@ -7,6 +7,7 @@ import { Media, SIZES } from '@/components/ui/Media'
 import { SearchBox } from '@/components/search/SearchBox'
 import { richTextToPlain } from '@/components/ui/RichText'
 import { formatDate, truncate } from '@/lib/format'
+import { matchCategoryValues } from '@/lib/categories'
 
 /**
  * Site search.
@@ -15,8 +16,12 @@ import { formatDate, truncate } from '@/lib/format'
  * typing "how do I wash my leggings" lands on the care FAQ rather than an empty
  * product grid.
  *
- * `like` matching in SQLite is adequate at this catalogue size. Beyond a few
- * thousand documents this wants a real index — see docs/INTEGRATIONS.md § Search.
+ * `like` matching is adequate at this catalogue size. Beyond a few thousand
+ * documents this wants a real index — see docs/INTEGRATIONS.md § Search.
+ *
+ * Note that `like` is only safe on text columns. Payload `select` fields become
+ * enums under Postgres, which reject `ilike` outright, so `category` is resolved
+ * to concrete values first — see `matchCategoryValues`.
  *
  * The page is `noindex`: search result pages are thin, infinite, and duplicate
  * the listing pages that should rank instead.
@@ -67,6 +72,9 @@ export default async function SearchPage({ searchParams }: Args) {
   const payload = await getPayloadClient()
   const settings = await getSiteSettings()
 
+  // `category` is a select, stored as an enum in Postgres — see matchCategoryValues.
+  const categoryValues = matchCategoryValues(term)
+
   const [products, collections, posts, faqs] = await Promise.all([
     payload.find({
       collection: 'products',
@@ -75,7 +83,7 @@ export default async function SearchPage({ searchParams }: Args) {
           { title: { like: term } },
           { shortDescription: { like: term } },
           { tags: { like: term } },
-          { category: { like: term } },
+          ...(categoryValues.length > 0 ? [{ category: { in: categoryValues } }] : []),
         ],
       },
       limit: 24,

@@ -1,6 +1,7 @@
 import type { Where } from 'payload'
 import { getPayloadClient } from './payload'
 import { SORT_OPTIONS } from './sort'
+import { CATEGORY_VALUES } from './categories'
 import type { Collection } from '@/payload-types'
 
 /**
@@ -23,11 +24,7 @@ const VALID = {
   activity: ['running', 'training', 'yoga', 'studio', 'recovery', 'outdoor', 'everyday'],
   size: ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', '3xl', '4xl', 'os'],
   fit: ['compressive', 'second-skin', 'regular', 'relaxed', 'oversized'],
-  category: [
-    'leggings', 'sports-bras', 'training-tops', 'tanks', 'shorts', 'joggers', 'hoodies',
-    'jackets', 'sweatshirts', 't-shirts', 'compression', 'sets', 'hats', 'socks', 'bags',
-    'accessories',
-  ],
+  category: CATEGORY_VALUES,
   availability: ['inStock', 'preorder'],
 } as const
 
